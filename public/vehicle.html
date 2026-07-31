@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsureTrack: Vehicle</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+  <div>
+    <h1 id="vehicleTitle">Vehicle</h1>
+    <div class="tagline" id="vehicleSub"></div>
+  </div>
+  <nav style="display:flex; align-items:center; gap:1rem;">
+    <a href="dashboard.html">&larr; Dashboard</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0;">Policy</h2>
+      <button class="btn btn-small" id="editPolicyBtn">Edit</button>
+    </div>
+    <div id="policyView"></div>
+
+    <form id="policyForm" class="hidden">
+      <div class="field-row">
+        <div>
+          <label for="insurerName">Insurer</label>
+          <input id="insurerName" required>
+        </div>
+        <div>
+          <label for="policyNumber">Policy number</label>
+          <input id="policyNumber" required>
+        </div>
+      </div>
+      <div class="field-row">
+        <div>
+          <label for="premiumAmount">Premium amount</label>
+          <input id="premiumAmount" type="number" step="0.01" min="0" required>
+        </div>
+        <div>
+          <label for="sumInsured">Sum insured</label>
+          <input id="sumInsured" type="number" step="0.01" min="0" required>
+        </div>
+      </div>
+      <div class="field-row">
+        <div>
+          <label for="coverageType">Coverage type</label>
+          <select id="coverageType" required>
+            <option value="third-party">Third-party</option>
+            <option value="third-party-fire-theft">Third-party, fire & theft</option>
+            <option value="comprehensive">Comprehensive</option>
+          </select>
+        </div>
+        <div></div>
+      </div>
+      <div class="field-row">
+        <div>
+          <label for="startDate">Start date</label>
+          <input id="startDate" type="date" required>
+        </div>
+        <div>
+          <label for="renewalDate">Renewal date</label>
+          <input id="renewalDate" type="date" required>
+        </div>
+      </div>
+      <div class="error-text hidden" id="policyError"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary btn" id="cancelPolicyBtn">Cancel</button>
+        <button type="submit" class="btn">Save policy</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+      <h2 style="margin:0;">Claims log</h2>
+      <button class="btn" id="addClaimBtn">+ Add claim</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="claimSort">Sort by</label>
+        <select id="claimSort">
+          <option value="date-desc">Date (newest first)</option>
+          <option value="date-asc">Date (oldest first)</option>
+          <option value="amount">Amount</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="claimFilter">Status</label>
+        <select id="claimFilter">
+          <option value="all">All statuses</option>
+          <option value="filed">Filed</option>
+          <option value="approved">Approved</option>
+          <option value="denied">Denied</option>
+        </select>
+      </div>
+    </div>
+
+    <table id="claimsTable">
+      <thead>
+        <tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th><th>Balance after</th></tr>
+      </thead>
+      <tbody id="claimsBody"></tbody>
+    </table>
+    <div id="claimsEmpty" class="empty-state hidden">No claims logged yet.</div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0;">Official insurance record</h2>
+      <button class="btn btn-small" id="checkInsuranceBtn">Check</button>
+    </div>
+    <div class="hint-text">Cross-checks the plate number against a
+      third-party insurance registry. This covers Italian-registered
+      plates, so most vehicles here will come back with no match, which
+      just means this particular registry has nothing on file, not that
+      the policy above is wrong.</div>
+    <div id="insuranceCheckResult"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="claimModal">
+  <div class="modal">
+    <h2>Add a claim</h2>
+    <form id="claimForm">
+      <label for="claimDate">Date</label>
+      <input id="claimDate" type="date" required>
+
+      <label for="claimDescription">Description</label>
+      <textarea id="claimDescription" rows="3" required></textarea>
+
+      <div class="field-row">
+        <div>
+          <label for="claimAmount">Amount claimed</label>
+          <input id="claimAmount" type="number" step="0.01" min="0" required>
+        </div>
+        <div>
+          <label for="claimStatus">Status</label>
+          <select id="claimStatus">
+            <option value="filed">Filed</option>
+            <option value="approved">Approved</option>
+            <option value="denied">Denied</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="error-text hidden" id="claimError"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary btn" id="cancelClaimBtn">Cancel</button>
+        <button type="submit" class="btn">Save claim</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/vehicle.js"></script>
+</body>
+</html>

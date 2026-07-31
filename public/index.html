@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsureTrack: Sign In</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card card">
+    <div class="brand-title">InsureTrack</div>
+    <div class="brand-sub">Never miss a renewal again.</div>
+
+    <div class="auth-tabs">
+      <button id="tabLogin" class="active" type="button">Log in</button>
+      <button id="tabSignup" type="button">Sign up</button>
+    </div>
+
+    <form id="authForm">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <div class="hint-text" id="pwHint"></div>
+
+      <div class="error-text hidden" id="authError"></div>
+
+      <button type="submit" class="btn" id="submitBtn" style="width:100%; margin-top:1.25rem;">Log in</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

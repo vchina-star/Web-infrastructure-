@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsureTrack: Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+  <div>
+    <h1>InsureTrack</h1>
+    <div class="tagline">Renewals, policies, and claims, all in one place.</div>
+  </div>
+  <nav style="display:flex; align-items:center; gap:1rem;">
+    <span id="whoami"></span>
+    <button id="logoutBtn" class="btn-secondary" style="background:transparent; border:1px solid rgba(255,255,255,0.4);">Log out</button>
+  </nav>
+</header>
+
+<div class="container">
+
+  <section class="alerts-panel">
+    <h2>⏰ Renewals due soon</h2>
+    <div id="alertsList"></div>
+  </section>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+      <h2 style="margin:0;">Your vehicles</h2>
+      <button class="btn" id="addVehicleBtn">+ Add vehicle</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="searchInput">Search by plate or insurer</label>
+        <input id="searchInput" placeholder="e.g. KDA 123B or Jubilee">
+      </div>
+      <div class="field">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="renewal">Renewal date (soonest)</option>
+          <option value="plate">Plate number</option>
+          <option value="insurer">Insurer</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filterSelect">Show</label>
+        <select id="filterSelect">
+          <option value="all">All vehicles</option>
+          <option value="soon">Renewing within 14 days</option>
+          <option value="none">No policy on file</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="vehicleList" class="vehicle-list"></div>
+    <div id="emptyState" class="empty-state hidden">No vehicles yet. Add one to get started.</div>
+  </div>
+</div>
+
+<!-- Add vehicle modal -->
+<div class="modal-backdrop hidden" id="addModal">
+  <div class="modal">
+    <h2>Add a vehicle</h2>
+    <form id="vinForm">
+      <label for="vinInput">VIN (17 characters)</label>
+      <input id="vinInput" maxlength="17" placeholder="e.g. 1HGCM82633A004352" required>
+      <div class="error-text hidden" id="vinError"></div>
+      <button type="submit" class="btn btn-small" id="decodeBtn" style="margin-top:0.6rem;">Decode VIN</button>
+    </form>
+
+    <form id="vehicleForm" class="hidden">
+      <label for="plateNumber">Plate number</label>
+      <input id="plateNumber" required>
+
+      <div id="manualNotice" class="hint-text hidden">We couldn't decode this VIN automatically, enter the details below.</div>
+
+      <div class="field-row">
+        <div>
+          <label for="makeInput">Make</label>
+          <input id="makeInput" required>
+        </div>
+        <div>
+          <label for="modelInput">Model</label>
+          <input id="modelInput" required>
+        </div>
+      </div>
+      <label for="yearInput">Year</label>
+      <input id="yearInput" required>
+
+      <div class="error-text hidden" id="vehicleError"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary btn" id="cancelVehicleBtn">Cancel</button>
+        <button type="submit" class="btn">Save vehicle</button>
+      </div>
+    </form>
+
+    <div class="modal-actions" id="modalCloseRow">
+      <button type="button" class="btn-secondary btn" id="closeModalBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
